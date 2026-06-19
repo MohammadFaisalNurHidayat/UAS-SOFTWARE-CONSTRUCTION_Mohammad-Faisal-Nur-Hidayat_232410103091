@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="E-Commerce Microservices - Toko online dengan arsitektur microservices" />
+  <title>ShopMicro — E-Commerce Microservices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast-container"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛍️</span>
+      <span class="brand-text">Shop<span class="brand-accent">Micro</span></span>
+    </div>
+    <div class="nav-links" id="nav-links-auth" style="display:none;">
+      <button class="nav-btn" id="nav-products-btn" onclick="showPage('products')">
+        <span class="nav-icon">📦</span> Produk
+      </button>
+      <button class="nav-btn" id="nav-cart-btn" onclick="showPage('cart')">
+        <span class="nav-icon">🛒</span> Keranjang
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <button class="nav-btn" id="nav-orders-btn" onclick="showPage('orders')">
+        <span class="nav-icon">📋</span> Pesanan
+      </button>
+      <div class="nav-user">
+        <span class="user-avatar" id="user-avatar">M</span>
+        <span class="user-name" id="user-name">User</span>
+        <button class="btn-logout" onclick="logout()" title="Logout">⏏️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== AUTH PAGE ========== -->
+  <section class="page page-auth" id="page-auth">
+    <div class="auth-container">
+      <div class="auth-header">
+        <span class="auth-logo">🛍️</span>
+        <h1>Shop<span class="brand-accent">Micro</span></h1>
+        <p class="auth-subtitle">E-Commerce Microservices Platform</p>
+      </div>
+
+      <!-- Tab Toggle -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Masuk</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Daftar</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="form-login" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="email@contoh.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary btn-full" id="btn-login">
+          <span class="btn-text">Masuk</span>
+          <span class="btn-loader" style="display:none;"></span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="form-register" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap</label>
+          <input type="text" id="reg-name" placeholder="Nama kamu" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="email@contoh.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 6 karakter" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-primary btn-full" id="btn-register">
+          <span class="btn-text">Daftar Sekarang</span>
+          <span class="btn-loader" style="display:none;"></span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <div class="service-status">
+          <span class="status-dot" id="status-user"></span> User Service
+          <span class="status-dot" id="status-product"></span> Product Service
+          <span class="status-dot" id="status-order"></span> Order Service
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS PAGE ========== -->
+  <section class="page" id="page-products" style="display:none;">
+    <div class="page-container">
+      <div class="page-header">
+        <h2>📦 Katalog Produk</h2>
+        <p class="page-desc">Produk dari <strong>Product Service</strong> (Laravel :8000)</p>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <!-- Products loaded dynamically -->
+        <div class="loading-placeholder">
+          <div class="spinner"></div>
+          <p>Memuat produk...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CART PAGE ========== -->
+  <section class="page" id="page-cart" style="display:none;">
+    <div class="page-container">
+      <div class="page-header">
+        <h2>🛒 Keranjang Belanja</h2>
+        <p class="page-desc">Review pesanan sebelum checkout</p>
+      </div>
+      <div class="cart-content" id="cart-content">
+        <div class="empty-state">
+          <span class="empty-icon">🛒</span>
+          <p>Keranjang masih kosong</p>
+          <button class="btn-primary" onclick="showPage('products')">Lihat Produk</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ORDERS PAGE ========== -->
+  <section class="page" id="page-orders" style="display:none;">
+    <div class="page-container">
+      <div class="page-header">
+        <h2>📋 Riwayat Pesanan</h2>
+        <p class="page-desc">Data dari <strong>Order Service</strong> (Express :3002)</p>
+      </div>
+      <div class="orders-list" id="orders-list">
+        <div class="loading-placeholder">
+          <div class="spinner"></div>
+          <p>Memuat pesanan...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

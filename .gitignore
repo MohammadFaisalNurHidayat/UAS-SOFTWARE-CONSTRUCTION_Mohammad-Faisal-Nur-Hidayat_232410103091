@@ -1,0 +1,20 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Env files — JANGAN di-commit
+.env
+!.env.example
+
+# Laravel
+product-service/vendor/
+product-service/.env
+product-service/storage/logs/*.log
+product-service/storage/framework/cache/*
+product-service/storage/framework/sessions/*
+product-service/storage/framework/views/*
+product-service/bootstrap/cache/*.php
+
+# OS
+.DS_Store
+Thumbs.db
