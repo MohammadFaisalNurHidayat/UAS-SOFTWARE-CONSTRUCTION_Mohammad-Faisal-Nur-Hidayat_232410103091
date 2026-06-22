@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # E-Commerce Microservices
 
 Sistem e-commerce sederhana dengan arsitektur microservices untuk tugas Software Construction.
@@ -138,3 +139,6 @@ curl -X POST http://localhost:3002/api/orders \
 - [x] Autentikasi JWT (issued di User Service, validated via shared secret)
 - [x] `.env.example` tiap service, `.env` tidak di-commit
 - [x] UI Frontend terintegrasi menggunakan Vanilla HTML/CSS/JS
+=======
+# UAS-SOFTWARE-CONSTRUCTION_Mohammad-Faisal-Nur-Hidayat_232410103091
+>>>>>>> c30b15a0f7cc56d3fa07afcc5579d84316dd8ab5
