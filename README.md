@@ -130,15 +130,6 @@ curl -X POST http://localhost:3002/api/orders \
 
 ---
 
-## Checklist Kriteria Tugas
 
-- [x] Min 3 service berjalan dan saling berkomunikasi
-- [x] Express.js (User + Order) + Laravel (Product)
-- [x] Database-per-service: `users_db`, `products_db`, `orders_db`
-- [x] Zero direct DB cross-access (Order → Product via HTTP)
-- [x] Autentikasi JWT (issued di User Service, validated via shared secret)
-- [x] `.env.example` tiap service, `.env` tidak di-commit
-- [x] UI Frontend terintegrasi menggunakan Vanilla HTML/CSS/JS
-=======
 # UAS-SOFTWARE-CONSTRUCTION_Mohammad-Faisal-Nur-Hidayat_232410103091
 >>>>>>> c30b15a0f7cc56d3fa07afcc5579d84316dd8ab5
